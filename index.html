@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Criptograma</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2314483c'/><text x='16' y='23' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='20' fill='white'>Ñ</text></svg>">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="i-izquierda" viewBox="0 0 20 20"><path d="M12.5 4 6.5 10l6 6"/></symbol>
+    <symbol id="i-derecha" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></symbol>
+    <symbol id="i-hecho" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+    <symbol id="i-borrar" viewBox="0 0 20 20"><path d="M7 4.5h10v11H7L2 10zM9.5 7.7l4.6 4.6m0-4.6-4.6 4.6"/></symbol>
+  </svg>
+
+  <header id="cabecera">
+    <div class="herramientas">
+      <h1>Criptograma</h1>
+      <nav class="fechas" aria-label="Fecha">
+        <button type="button" id="anterior" class="icono" aria-label="Criptograma anterior"><svg aria-hidden="true"><use href="#i-izquierda"/></svg></button>
+        <strong id="fecha"></strong>
+        <button type="button" id="siguiente" class="icono" aria-label="Criptograma siguiente"><svg aria-hidden="true"><use href="#i-derecha"/></svg></button>
+      </nav>
+      <button type="button" id="abrir-lista">Ver todos <span class="cuenta">(<span id="contador"></span><span class="hechos"> hechos</span>)</span></button>
+      <div class="acciones">
+        <span id="reloj" role="timer" aria-label="Tiempo de juego">0:00</span>
+        <button type="button" id="revisar">Revisar</button>
+        <button type="button" id="pista">Pista</button>
+        <button type="button" id="reiniciar">Reiniciar</button>
+      </div>
+    </div>
+    <div class="lomo">
+      <section aria-labelledby="titulo-libro">
+        <h2 id="titulo-libro">Título del libro <span>(la inicial de cada definición)</span></h2>
+        <div id="titulo" class="palabras"></div>
+      </section>
+      <p id="mensaje" role="status"></p>
+    </div>
+  </header>
+
+  <section id="aviso" class="panel" hidden>
+    <p id="aviso-texto"></p>
+    <button type="button" id="aviso-accion" class="principal"></button>
+  </section>
+
+  <section id="final" class="panel" tabindex="-1" aria-labelledby="final-titulo" hidden>
+    <h2 id="final-titulo">¡Completado!</h2>
+    <blockquote id="final-frase"></blockquote>
+    <p id="final-libro"></p>
+    <p id="final-datos"></p>
+  </section>
+
+  <main id="tablero" hidden>
+    <section aria-labelledby="titulo-definiciones">
+      <h2 id="titulo-definiciones">Definiciones</h2>
+      <ol id="definiciones"></ol>
+    </section>
+    <section class="columna-frase" aria-labelledby="titulo-frase">
+      <h2 id="titulo-frase">Frase</h2>
+      <div id="frase" class="palabras"></div>
+    </section>
+  </main>
+
+  <div id="barra" hidden>
+    <div class="barra-pista">
+      <p id="barra-texto"></p>
+      <button type="button" id="saltar"></button>
+    </div>
+    <div id="teclado" role="group" aria-label="Teclado"></div>
+  </div>
+
+  <dialog id="lista" aria-labelledby="lista-titulo">
+    <div class="lista-cabecera">
+      <h2 id="lista-titulo">Criptogramas</h2>
+      <button type="button" id="cerrar-lista">Cerrar</button>
+    </div>
+    <p class="leyenda"><span class="muestra completado"></span>Completado <span class="muestra empezado"></span>Empezado <span class="muestra"></span>Sin empezar</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado"></div>
+    <div id="lista-contenido"></div>
+  </dialog>
+
+  <script src="js/juego.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/almacen.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
